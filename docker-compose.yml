@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./back
+    container_name: rec_backend
+    ports:
+      - "8000:8000"      # 디버깅용 (선택). 없어도 프론트는 동작함
+    restart: unless-stopped
+
+  frontend:
+    build: ./front
+    container_name: rec_frontend
+    ports:
+      - "8501:8501"      # 사용자가 접속하는 포트
+    environment:
+      - BACKEND_URL=http://backend:8000   # 같은 네트워크에서 서비스 이름으로 호출
+    depends_on:
+      - backend
+    restart: unless-stopped
